@@ -72,13 +72,13 @@ const CATEGORY_LABELS = {
 
 // App state: currently selected filter, search text, and cart quantities ({ productId: qty })
 let activeCategory = "all";
-let searchQuery = "";
+// let searchQuery = "";
 const cart = {};
 
 // Cache references to static elements from index.html
 const brandLink = document.getElementById("brandLink");
-const searchInput = document.getElementById("searchInput");
-const searchClearBtn = document.getElementById("searchClearBtn");
+// const searchInput = document.getElementById("searchInput");
+// const searchClearBtn = document.getElementById("searchClearBtn");
 const cartTotal = document.getElementById("cartTotal");
 const cartBadge = document.getElementById("cartBadge");
 const catalogTitle = document.getElementById("catalogTitle");
@@ -244,27 +244,29 @@ function createProductCard(product) {
   return card;
 }
 
-// Filter PRODUCTS by active category and search query, then render matching cards
+// Filter PRODUCTS by active category (search commented out), then render matching cards
 function renderProducts() {
-  const query = searchQuery.trim().toLowerCase();
+  // const query = searchQuery.trim().toLowerCase();
 
   const filtered = PRODUCTS.filter((product) => {
     const matchesCategory = activeCategory === "all" || product.category === activeCategory;
-    const matchesSearch =
-      !query ||
-      product.title.toLowerCase().includes(query) ||
-      product.category.toLowerCase().includes(query) ||
-      getCategoryLabel(product.category).toLowerCase().includes(query);
+    // const matchesSearch =
+    //   !query ||
+    //   product.title.toLowerCase().includes(query) ||
+    //   product.category.toLowerCase().includes(query) ||
+    //   getCategoryLabel(product.category).toLowerCase().includes(query);
 
-    return matchesCategory && matchesSearch;
+    // return matchesCategory && matchesSearch;
+    return matchesCategory;
   });
 
-  // Update heading and subtitle to reflect the current filter/search state
+  // Update heading and subtitle to reflect the current filter state
   catalogTitle.textContent =
     activeCategory === "all" ? "All products" : getCategoryLabel(activeCategory);
-  catalogSubtitle.textContent = query
-    ? `Showing ${filtered.length} ${filtered.length === 1 ? "result" : "results"} for "${searchQuery.trim()}".`
-    : "Pick something you like. Prices are in rupees.";
+  // catalogSubtitle.textContent = query
+  //   ? `Showing ${filtered.length} ${filtered.length === 1 ? "result" : "results"} for "${searchQuery.trim()}".`
+  //   : "Pick something you like. Prices are in rupees.";
+  catalogSubtitle.textContent = "Pick something you like. Prices are in rupees.";
 
   // Show the empty state message when no products match
   if (filtered.length === 0) {
@@ -278,12 +280,12 @@ function renderProducts() {
   productGrid.replaceChildren(...cards);
 }
 
-// Clear both the category filter and search box back to their defaults
+// Clear the category filter (and search box if re-enabled) back to defaults
 function resetFilters() {
   activeCategory = "all";
-  searchQuery = "";
-  searchInput.value = "";
-  searchClearBtn.hidden = true;
+  // searchQuery = "";
+  // searchInput.value = "";
+  // searchClearBtn.hidden = true;
   renderCategories();
   renderProducts();
 }
@@ -296,21 +298,21 @@ brandLink.addEventListener("click", (e) => {
   resetFilters();
 });
 
-// Live-filter products as the user types in the search bar
-searchInput.addEventListener("input", (e) => {
-  searchQuery = e.target.value;
-  searchClearBtn.hidden = searchQuery.length === 0;
-  renderProducts();
-});
+// // Live-filter products as the user types in the search bar
+// searchInput.addEventListener("input", (e) => {
+//   searchQuery = e.target.value;
+//   searchClearBtn.hidden = searchQuery.length === 0;
+//   renderProducts();
+// });
 
-// Clear the search input and return focus to it
-searchClearBtn.addEventListener("click", () => {
-  searchQuery = "";
-  searchInput.value = "";
-  searchClearBtn.hidden = true;
-  renderProducts();
-  searchInput.focus();
-});
+// // Clear the search input and return focus to it
+// searchClearBtn.addEventListener("click", () => {
+//   searchQuery = "";
+//   searchInput.value = "";
+//   searchClearBtn.hidden = true;
+//   renderProducts();
+//   searchInput.focus();
+// });
 
 // Event delegation: handle clicks on any dynamically created category pill
 categoryFilters.addEventListener("click", (e) => {
