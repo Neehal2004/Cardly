@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cartly — All products</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brandLink">
+        <span class="brand-main">Cart</span><span class="brand-accent">ly</span>
+      </a>
+
+      <div class="search-wrap" role="search">
+        <label for="searchInput" class="sr-only">Search products</label>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search products..."
+          autocomplete="off"
+        />
+        <button
+          type="button"
+          id="searchClearBtn"
+          class="search-clear"
+          hidden
+        >&times;</button>
+      </div>
+
+      <div class="cart-pill">
+        <span class="cart-label">Cart</span>
+        <span class="cart-total" id="cartTotal">₹0.00</span>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="site-main">
+    <div class="container">
+      <section class="catalog-header">
+        <h1 id="catalogTitle" class="catalog-title">All products</h1>
+        <p id="catalogSubtitle" class="catalog-subtitle">
+          Pick something you like. Prices are in rupees.
+        </p>
+
+        <nav class="filter-bar">
+          <div class="filter-pills" id="categoryFilters"></div>
+        </nav>
+      </section>
+
+      <section>
+        <div class="product-grid" id="productGrid"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <img src="assets/placeholder.png" alt="" class="empty-state-img" width="88" height="88" />
+          <h2 class="empty-state-title">No matching products found</h2>
+          <p class="empty-state-text">Try a different search or pick another category.</p>
+          <button type="button" id="resetFiltersBtn" class="btn-primary">Clear filters</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-text">Cartly: a practice project</p>
+      <p class="footer-text">Product data from fakestoreapi.com</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

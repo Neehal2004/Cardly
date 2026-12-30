@@ -1,0 +1,13 @@
+{
+  "name": "cartly",
+  "version": "1.0.0",
+  "description": "Cartly — dynamic product catalog and shopping cart built with HTML, SCSS, and vanilla JavaScript.",
+  "scripts": {
+    "build": "sass scss/main.scss css/styles.css --style=expanded",
+    "build:min": "sass scss/main.scss css/styles.css --style=compressed --no-source-map",
+    "watch": "sass --watch scss/main.scss:css/styles.css"
+  },
+  "devDependencies": {
+    "sass": "^1.109.0"
+  }
+}
